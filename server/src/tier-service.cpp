@@ -5,8 +5,7 @@
 
 TireService::TireService(std::string id, std::string title, double price,
                          int durationMinutes, int slotsTotal)
-    : id_(std::move(id)),
-      title_(std::move(title)),
+    : Item(std::move(id), std::move(title)),
       price_(price),
       durationMinutes_(durationMinutes),
       slotsTotal_(slotsTotal),
@@ -15,10 +14,6 @@ TireService::TireService(std::string id, std::string title, double price,
 }
 
 void TireService::validate() const {
-    if (id_.empty())
-        throw std::invalid_argument("ID услуги не задан");
-    if (title_.empty())
-        throw std::invalid_argument("Название услуги не задано");
     if (price_ <= 0.0)
         throw std::invalid_argument("Цена должна быть больше 0");
     if (durationMinutes_ < 5 || durationMinutes_ > 480)
@@ -41,7 +36,7 @@ void TireService::releaseSlot() {
 
 std::string TireService::describe() const {
     std::ostringstream out;
-    out << title_ << " — " << price_ << " руб., "
+    out << title() << " — " << price_ << " руб., "
         << durationMinutes_ << " мин. (свободно слотов: "
         << slotsAvailable_ << " из " << slotsTotal_ << ")";
     return out.str();
