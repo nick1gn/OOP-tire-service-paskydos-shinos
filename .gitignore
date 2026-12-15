@@ -1,0 +1,4 @@
+.work/
+server/build*/
+*.log
+.DS_Store

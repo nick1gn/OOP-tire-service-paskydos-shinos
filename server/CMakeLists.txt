@@ -10,3 +10,8 @@ add_executable(app
 )
 
 target_include_directories(app PRIVATE include)
+
+if(MSVC)
+    add_compile_options(/utf-8)
+    target_compile_options(app PRIVATE /utf-8)
+endif()
